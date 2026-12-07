@@ -3012,7 +3012,7 @@ void ModelEvaluatorTPETRA<scalar_type>::set_test_case()
     numeqs_ = 1;
 
     residualfunc_ = new std::vector<RESFUNC>(numeqs_);
-    (*residualfunc_)[0] = cases::mansoln::residual_eta_constcab_dp;
+    (*residualfunc_)[0] = cases::mansoln::residual_eta_standalone_constcab_dp;
 
     preconfunc_ = NULL;
     //preconfunc_ = new std::vector<PREFUNC>(numeqs_);
@@ -3058,7 +3058,7 @@ void ModelEvaluatorTPETRA<scalar_type>::set_test_case()
     numeqs_ = 1;
 
     residualfunc_ = new std::vector<RESFUNC>(numeqs_);
-    (*residualfunc_)[0] = cases::mansoln::residual_eta_constcab_dp;
+    (*residualfunc_)[0] = cases::mansoln::residual_eta_standalone_constcab_dp;
 
     preconfunc_ = NULL;
 

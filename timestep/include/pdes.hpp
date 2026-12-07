@@ -553,12 +553,10 @@ namespace kks
   }
   
   /* 
-   * TODO: remove this -- this is only temporary while we work on
-   * the manufacture solution test case
-   * residual for eta equations using the kks model
+   * residual for eta standalone (no coupling to c) using the kks model
    */
   KOKKOS_INLINE_FUNCTION 
-  RES_FUNC_TPETRA(pde_eta_nokks, const double mobility(const double hh), const bool lag_kks=false)
+  RES_FUNC_TPETRA(pde_eta_standalone, const double mobility(const double hh), const bool lag_kks=false)
   {
     const int kks_tdx_lag = lag_kks ? 1 : 0;
     const int Nt = 3 - kks_tdx_lag;
@@ -570,9 +568,6 @@ namespace kks
     grad_phi.dy = basis[0]->dphidy(i);
     grad_phi.dz = basis[0]->dphidz(i);
 
-    //double c[Nt_max * Nc_max];
-    //tools::utils::get_uu(c, Nc, Nc_max, c_start_idx, basis);
-
     double eta[Nt_max * Neta_max];
     Grad grad_eta[Nt_max * Neta_max];
     tools::utils::get_uu(eta, Neta, Neta_max, eta_start_idx, basis);
@@ -583,15 +578,9 @@ namespace kks
 
     int idx = 0;
     for (int tdx = 0; tdx < Nt; ++tdx) {
-      //hh = fe.h(&eta[(tdx + kks_tdx_lag) * Neta_max]);
+      // assumes that c_a and c_b are constants 
       ca = fe.c1a_0;
       cb = fe.c1b_0;
-      /*idx = tools::utils::idx(tdx + kks_tdx_lag, local_id, Nc_max);
-      tools::solvers::solve_kks(c[idx], hh, ca, cb,
-                                fe.dfa_dca,
-                                fe.dfb_dcb,
-                                fe.d2fa_dca2,
-                                fe.d2fb_dcb2);*/
 
       idx = tools::utils::idx(tdx, local_id, Neta_max);
       df_deta = (fe.df_deta(ca, cb, eta[idx])

@@ -270,13 +270,25 @@ namespace mansoln
     // the primary residual for mu only uses one time-level
     return source[0];
   }
-  
+
+  KOKKOS_INLINE_FUNCTION
+  RES_FUNC_TPETRA(residual_eta_standalone_constcab)
+  {
+    return pdes::kks::pde_eta_standalone(basis, i, dt_, dtold_,
+                                         t_theta_, t_theta2_, time, eqn_id,
+                                         vol, rand, mobility) +
+           source_eta_constcab(basis, i, dt_, dtold_, 
+                              t_theta_, t_theta2_, time, eqn_id,
+                              vol, rand);
+  }
+  TUSAS_DEVICE RES_FUNC_TPETRA((*residual_eta_standalone_constcab_dp)) = residual_eta_standalone_constcab;
+
   KOKKOS_INLINE_FUNCTION
   RES_FUNC_TPETRA(residual_eta_constcab)
   {
-    return pdes::kks::pde_eta_nokks(basis, i, dt_, dtold_,
-                                    t_theta_, t_theta2_, time, eqn_id,
-                                    vol, rand, mobility) +
+    return pdes::kks::pde_eta(basis, i, dt_, dtold_,
+                              t_theta_, t_theta2_, time, eqn_id,
+                              vol, rand, mobility) +
            source_eta_constcab(basis, i, dt_, dtold_, 
                               t_theta_, t_theta2_, time, eqn_id,
                               vol, rand);
@@ -286,7 +298,7 @@ namespace mansoln
   KOKKOS_INLINE_FUNCTION
   RES_FUNC_TPETRA(residual_c_constcab)
   {
-    return pdes::kks::pde_mu_nokks(basis, i, dt_, dtold_,
+    return pdes::kks::pde_mu(basis, i, dt_, dtold_,
                                    t_theta_, t_theta2_, time, eqn_id,
                                    vol, rand, true) +
            source_mu_constcab(basis, i, dt_, dtold_,
