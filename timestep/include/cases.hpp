@@ -148,6 +148,12 @@ namespace mansoln
     pdes::kks::param_freeenergy_parabolic(plist);
     pdes::kks::fe.dg_deta = &dg_deta;
   }
+  
+  PARAM_FUNC(param_freeenergy_calenergy)
+  {
+    pdes::kks::param_freeenergy_calenergy(plist);
+    pdes::kks::fe.dg_deta = &dg_deta;
+  }
 
   INI_FUNC(init_eta)
   {
